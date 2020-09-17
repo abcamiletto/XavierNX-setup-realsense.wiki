@@ -235,3 +235,9 @@ So you'll have all the main launch file needed!
 * [Rviz problems and "Not enough inliners" error](https://answers.ros.org/question/267741/problem-with-stereo-outdoor-mapping-using-rtabmap_ros/)
 * [Parameters for multi-camera setup](http://official-rtab-map-forum.67519.x6.nabble.com/Mapping-with-multiple-stereocameras-localization-with-multiple-monochrome-monocular-cameras-td6647.html)ù
 * [Useful papers](https://www.ieee-ras.org/publications/ram/tutorials)
+
+Navigation related:
+
+* [Navigation and obstacle detection with navigation stack](http://official-rtab-map-forum.67519.x6.nabble.com/Autonomous-Navigation-td801.html)
+
+In order to do the navigation/exploration we're gonna use frontier_exploration to explore and move_base to create/follow a path a meanwhile do obstacle detection.
