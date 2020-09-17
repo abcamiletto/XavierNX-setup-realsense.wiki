@@ -233,4 +233,5 @@ So you'll have all the main launch file needed!
 * [Launch file example with 2 kinect](http://official-rtab-map-forum.67519.x6.nabble.com/two-kinect2-one-map-td5036.html)
 * [Tutorial on parameters tuning](http://wiki.ros.org/rtabmap_ros/Tutorials/Advanced%20Parameter%20Tuning)
 * [Rviz problems and "Not enough inliners" error](https://answers.ros.org/question/267741/problem-with-stereo-outdoor-mapping-using-rtabmap_ros/)
-* [Parameters for multi-camera setup](http://official-rtab-map-forum.67519.x6.nabble.com/Mapping-with-multiple-stereocameras-localization-with-multiple-monochrome-monocular-cameras-td6647.html)
+* [Parameters for multi-camera setup](http://official-rtab-map-forum.67519.x6.nabble.com/Mapping-with-multiple-stereocameras-localization-with-multiple-monochrome-monocular-cameras-td6647.html)ù
+* [Useful papers](https://www.ieee-ras.org/publications/ram/tutorials)
