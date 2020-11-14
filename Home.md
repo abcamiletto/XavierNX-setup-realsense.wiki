@@ -70,6 +70,8 @@ If for any reason you get a problem, build the code from source (you can find it
 In our first try we had problems with single packages, but installing also also the "optional" developer packages we managed to get it working.
 
 ## Install ROS
+Desktop guide, **not** for XavierNX: [here](http://wiki.ros.org/melodic/Installation/Ubuntu)
+
 
 Set the Jetson Xavier NX to accept software from _packages.ros.org:
 
