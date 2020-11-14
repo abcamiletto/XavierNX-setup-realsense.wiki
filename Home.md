@@ -47,6 +47,7 @@ Then reboot and
 Now we should have the Jetpack SDK up to date.
 
 ## Realsense SDK
+Desktop guide: [here](https://github.com/IntelRealSense/librealsense/blob/master/doc/installation.md)
 **Intel® RealSense™ SDK 2.0** is a cross-platform library for Intel® RealSense™ depth cameras.
 Since the precompiled package is not avaible on ARM devices, we have to build it from source. At the time of the writing the famous page [JetsonHack](https://github.com/jetsonhacks) has not yet update its very cool repositories, so we have to do it by ourselves. Always look if something new has been published, both for this and ROS installation, it will make things really simpler.
 
