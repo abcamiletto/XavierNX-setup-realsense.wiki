@@ -78,5 +78,9 @@ Just follow [this guide](https://gist.github.com/raulqf/f42c718a658cddc16f9df07e
 
 Just follow [this guide](https://github.com/IntelRealSense/librealsense/blob/master/doc/installation.md)
 
+## Install ROS
+
+
+Just follow [this guide](http://wiki.ros.org/melodic/Installation/Ubuntu)
 
 
