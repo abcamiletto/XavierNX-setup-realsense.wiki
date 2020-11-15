@@ -68,8 +68,15 @@ sudo dpkg -i libcudnn7-dev_7.6.5.32-1+cuda10.2_amd64.deb
 The file you need to look at is in `/usr/include/cudnn.h`.
 
 ```
-cat /usr/include/x86_64-linux-gnu/cudnn_v*.h | grep CUDNN_MAJOR -A 2                                                         
+cat /usr/include/x86_64-linux-gnu/cudnn_v*.h | grep CUDNN_MAJOR -A 2                                                     
 ```
+
+## Build Opencv with CUDA 10.2
+Just follow [this guide](https://gist.github.com/raulqf/f42c718a658cddc16f9df07ecc627be7)
+
+## Install Realsense SDK
+
+Just follow [this guide](https://github.com/IntelRealSense/librealsense/blob/master/doc/installation.md)
 
 
 
