@@ -34,13 +34,13 @@ sudo vi ~/.profile
 ```
 And add the following lines at the end of the file:
 ```
-# set PATH for cuda 10.1 installation  
+# set PATH for cuda 10.2 installation  
 if [ -d "/usr/local/cuda-10.2/bin/" ]; then  
     export PATH=/usr/local/cuda-10.2/bin${PATH:+:${PATH}}  
     export LD_LIBRARY_PATH=/usr/local/cuda-10.2/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}  
 fi
 ```
-### Verify installation
+#### Verify installation
 Now restart the system and check the versions.
 ```
 nvcc --version
@@ -63,7 +63,7 @@ sudo dpkg -i libcudnn7_7.6.5.32-1+cuda10.2_amd64.deb
 sudo dpkg -i libcudnn7-dev_7.6.5.32-1+cuda10.2_amd64.deb
 
 ```
-### Verify installation
+#### Verify installation
 
 The file you need to look at is in `/usr/include/cudnn.h`.
 
