@@ -40,13 +40,36 @@ if [ -d "/usr/local/cuda-10.2/bin/" ]; then
     export LD_LIBRARY_PATH=/usr/local/cuda-10.2/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}  
 fi
 ```
-
-Now restart the system and check the versions:
+### Verify installation
+Now restart the system and check the versions.
+```
+nvcc --version
+```
 
 
 
 ## Install NVIDIA Drivers
 Go to *Software and Updates* -> *Additional Drivers* and choose the **nvidia-driver-450**
+
+
+## Install cudNN 7.6.5
+
+Go to [this link](https://developer.nvidia.com/rdp/cudnn-archive), create an account and download *both* the Runtime and Developer package for CudNN7.6.5 for CUDA 10.2.
+
+Then, in the Download folder just:
+```
+sudo dpkg -i libcudnn7_7.6.5.32-1+cuda10.2_amd64.deb
+
+sudo dpkg -i libcudnn7-dev_7.6.5.32-1+cuda10.2_amd64.deb
+
+```
+### Verify installation
+
+The file you need to look at is in `/usr/include/cudnn.h`.
+
+```
+cat /usr/include/x86_64-linux-gnu/cudnn_v*.h | grep CUDNN_MAJOR -A 2                                                         
+```
 
 
 
