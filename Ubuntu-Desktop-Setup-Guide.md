@@ -71,16 +71,161 @@ The file you need to look at is in `/usr/include/cudnn.h`.
 cat /usr/include/x86_64-linux-gnu/cudnn_v*.h | grep CUDNN_MAJOR -A 2                                                     
 ```
 
-## Build Opencv with CUDA 10.2
-Just follow [this guide](https://gist.github.com/raulqf/f42c718a658cddc16f9df07ecc627be7)
-
-## Install Realsense SDK
-
-Just follow [this guide](https://github.com/IntelRealSense/librealsense/blob/master/doc/installation.md)
 
 ## Install ROS
-
-
 Just follow [this guide](http://wiki.ros.org/melodic/Installation/Ubuntu)
 
+## Build Opencv with CUDA 10.2
+Update and upgrade the system:
+```
 
+sudo apt update
+sudo apt upgrade
+
+```
+Then, install required libraries:
+
+-   Generic tools:
+    
+    ```
+	sudo apt install build-essential cmake pkg-config unzip yasm git checkinstall
+    
+    ```
+    
+-   Image I/O libs
+    
+    ```
+    sudo apt install libjpeg-dev libpng-dev libtiff-dev
+    
+    ```
+    
+-   Video/Audio Libs - FFMPEG, GSTREAMER, x264 and so on.
+    
+    ```
+    sudo apt install libavcodec-dev libavformat-dev libswscale-dev libavresample-dev
+    sudo apt install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+    sudo apt install libxvidcore-dev x264 libx264-dev libfaac-dev libmp3lame-dev libtheora-dev 
+    sudo apt install libfaac-dev libmp3lame-dev libvorbis-dev
+    
+    ```
+    
+-   OpenCore - Adaptive Multi Rate Narrow Band (AMRNB) and Wide Band (AMRWB) speech codec
+    
+    ```
+    sudo apt install libopencore-amrnb-dev libopencore-amrwb-dev
+    
+    ```
+    
+-   Cameras programming interface libs
+    
+    ```
+    sudo apt-get install libdc1394-22 libdc1394-22-dev libxine2-dev libv4l-dev v4l-utils
+    cd /usr/include/linux
+    sudo ln -s -f ../libv4l1-videodev.h videodev.h
+    cd ~
+    
+    ```
+    
+-   GTK lib for the graphical user functionalites coming from OpenCV highghui module
+    
+    ```
+    sudo apt-get install libgtk-3-dev
+    
+    ```
+    
+-   Python libraries for python3:
+    
+    ```
+    sudo apt-get install python3-dev python3-pip
+    sudo -H pip3 install -U pip numpy
+    sudo apt install python3-testresources
+    
+    ```
+    
+-   Parallelism library C++ for CPU
+    
+    ```
+    sudo apt-get install libtbb-dev
+    
+    ```
+    
+-   Optimization libraries for OpenCV
+    
+    ```
+    sudo apt-get install libatlas-base-dev gfortran
+    
+    ```
+    
+-   Optional libraries:
+    
+    ```
+    sudo apt-get install libprotobuf-dev protobuf-compiler
+    sudo apt-get install libgoogle-glog-dev libgflags-dev
+    sudo apt-get install libgphoto2-dev libeigen3-dev libhdf5-dev doxygen
+    
+    ```
+
+We will now proceed with the installation (see the Qt flag that is disabled to do not have conflicts with Qt5.0).
+
+```
+cd ~
+wget -O opencv.zip https://github.com/opencv/opencv/archive/4.2.0.zip
+wget -O opencv_contrib.zip https://github.com/opencv/opencv_contrib/archive/4.2.0.zip
+unzip opencv.zip
+unzip opencv_contrib.zip
+
+
+cd opencv-4.2.0
+mkdir build
+cd build
+
+cmake -D CMAKE_BUILD_TYPE=RELEASE \
+-D BUILD_opencv_python2=ON \
+-D BUILD_opencv_python3=ON \
+-D CMAKE_C_COMPILER=/usr/bin/gcc-7 \
+-D CMAKE_INSTALL_PREFIX=/usr/local \
+-D INSTALL_PYTHON_EXAMPLES=ON \
+-D INSTALL_C_EXAMPLES=OFF \
+-D BUILD_opencv_cudacodec=OFF \
+-D ENABLE_FAST_MATH=1 \
+-D CUDA_FAST_MATH=1 \
+-D OPENCV_GENERATE_PKGCONFIG=ON \
+-D OPENCV_PC_FILE_NAME=opencv.pc \
+-D OPENCV_ENABLE_NONFREE=ON \
+-D OPENCV_EXTRA_MODULES_PATH=~/opencv_contrib-4.2.0/modules \
+-D OPENCV_DNN_CUDA=ON \
+-D CUDA_ARCH_BIN=7.5 \
+-D WITH_QT=OFF \
+-D WITH_CUBLAS=ON \
+-D WITH_CUDA=ON \
+-D WITH_CUDNN=ON \
+-D WITH_GSTREAMER=ON \
+-D WITH_LIBV4L=ON \
+-D WITH_OPENGL=ON \
+-D BUILD_EXAMPLES=OFF ..
+
+```
+Be aware that the above code is optimized for 1650 and may not work for every other NVIDIA Graphics card.
+
+If it is fine proceed with the compilation (Use nproc to know the number of cpu cores):
+
+```
+nproc
+make -j8
+sudo make install
+
+```
+
+Include the libs in your environment
+
+```
+sudo /bin/bash -c 'echo "/usr/local/lib" >> /etc/ld.so.conf.d/opencv.conf'
+sudo ldconfig
+
+```
+
+
+For debugging you may want to look at the original [source](https://gist.github.com/raulqf/f42c718a658cddc16f9df07ecc627be7), be aware that different things changed in this version.
+
+## Install Realsense SDK
+Just follow [this guide](https://github.com/IntelRealSense/librealsense/blob/master/doc/installation.md)
