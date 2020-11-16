@@ -75,6 +75,38 @@ cat /usr/include/x86_64-linux-gnu/cudnn_v*.h | grep CUDNN_MAJOR -A 2
 ## Install ROS
 Just follow [this guide](http://wiki.ros.org/melodic/Installation/Ubuntu)
 
+### Create a Workspace
+To start running your own ROS packages or install other packages from source you must **create and configure a workspace**. Install the following dependencies:
+
+```
+sudo apt-get install cmake python-catkin-pkg python-empy python-nose python-setuptools libgtest-dev python-rosinstall python-rosinstall-generator python-wstool build-essential git
+
+```
+
+Create the root and source folders:
+
+```
+mkdir -p ~/slam_ws/src 
+cd ~/slam_ws/
+
+```
+
+Configure the slam workspace by issuing a first “empty” build command:
+
+```
+catkin_make
+
+```
+
+Finally, update your `.bashrc` script with the information about the new workspace:
+
+```
+echo "source ~/slam_ws/devel/setup.bash" >> ~/.bashrc 
+source ~/.bashrc
+
+```
+
+Your workspace is now ready to compile your ROS packages
 ## Build Opencv with CUDA 10.2
 Update and upgrade the system:
 ```
@@ -229,3 +261,54 @@ For debugging you may want to look at the original [source](https://gist.github.
 
 ## Install Realsense SDK
 Just follow [this guide](https://github.com/IntelRealSense/librealsense/blob/master/doc/installation.md)
+
+## Build Rtabmap
+### Multiple Cameras Setup
+
+To use multiple cameras we need to build it from source. And it's a pain in the ass. To get some dependencies just:
+
+```
+sudo apt install ros-melodic-rtabmap ros-melodic-rtabmap-ros
+sudo apt remove ros-melodic-rtabmap ros-melodic-rtabmap-ros
+
+```
+
+Install non-opencv dependent ros packages:
+
+```
+`sudo apt-get install ros-melodic-ros-base ros-melodic-image-transport ros-melodic-tf ros-melodic-tf-conversions ros-melodic-eigen-conversions ros-melodic-laser-geometry ros-melodic-pcl-conversions ros-melodic-pcl-ros ros-melodic-move-base-msgs ros-melodic-rviz ros-melodic-octomap-ros ros-melodic-move-base libhdf5-openmpi-dev libsuitesparse-dev`
+
+```
+
+Install RTAB-Map standalone libraries. Add `-DCMAKE_INSTALL_PREFIX=~/catkin_ws/devel` to `cmake` command below if you want to install in your Catkin's devel folder without `sudo`. **Do not clone in your Catkin workspace**.
+
+
+```bash
+cd ~
+git clone https://github.com/introlab/rtabmap.git rtabmap
+cd rtabmap/build
+cmake .. -DWITH_QT=OFF
+make
+sudo make install
+```
+
+
+
+Install [vision_opencv](https://github.com/ros-perception/vision_opencv), [image_transport_plugins](https://github.com/ros-perception/image_transport_plugins) and clone`rtabmap_ros` package in your catkin_ws:
+```
+ cd ~/slam_ws
+sudo apt-get install ros-melodic-image-transport-plugins
+sudo apt-get install ros-melodic-vision-opencv
+ git clone https://github.com/introlab/rtabmap_ros.git src/rtabmap_ros
+ catkin_make -j6 -DRTABMAP_SYNC_MULTI_RGBD=ON -DRTABMAP_SYNC_USER_DATA=ON
+ ```
+## Install the Realsense-Ros Wrapper
+
+These are packages for using Intel RealSense cameras (D400 series SR300 camera and T265 Tracking Module) with ROS. We are going to install the realsense2_camera package
+
+```
+sudo apt-get install ros-melodic-realsense2-camera`
+
+```
+
+This will install both realsense2_camera and its dependents, including librealsense2 library.
