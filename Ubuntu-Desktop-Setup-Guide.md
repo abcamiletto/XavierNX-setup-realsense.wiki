@@ -276,7 +276,7 @@ sudo apt remove ros-melodic-rtabmap ros-melodic-rtabmap-ros
 Install non-opencv dependent ros packages:
 
 ```
-sudo apt-get install ros-melodic-ros-base ros-melodic-image-transport ros-melodic-tf ros-melodic-tf-conversions ros-melodic-eigen-conversions ros-melodic-laser-geometry ros-melodic-pcl-conversions ros-melodic-pcl-ros ros-melodic-move-base-msgs ros-melodic-rviz ros-melodic-octomap-ros ros-melodic-move-base libhdf5-openmpi-dev libsuitesparse-dev ros-melodic-imu-filter-madgwick ros-melodic-octomap-rviz-plugins
+sudo apt-get install ros-melodic-ros-base ros-melodic-image-transport ros-melodic-tf ros-melodic-tf-conversions ros-melodic-eigen-conversions ros-melodic-laser-geometry ros-melodic-pcl-conversions ros-melodic-pcl-ros ros-melodic-move-base-msgs ros-melodic-rviz ros-melodic-octomap-ros ros-melodic-move-base libhdf5-openmpi-dev libsuitesparse-dev ros-melodic-imu-filter-madgwick ros-melodic-octomap-rviz-plugins ros-melodic-pointcloud-to-laserscan
 ```
 
 Install RTAB-Map standalone libraries. Add `-DCMAKE_INSTALL_PREFIX=~/catkin_ws/devel` to `cmake` command below if you want to install in your Catkin's devel folder without `sudo`. **Do not clone in your Catkin workspace**.
