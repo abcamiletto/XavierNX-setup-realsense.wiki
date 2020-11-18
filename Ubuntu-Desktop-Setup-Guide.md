@@ -297,7 +297,7 @@ Install [vision_opencv](https://github.com/ros-perception/vision_opencv), [image
 ```
 sudo apt remove ros-melodic-cv-bridge
 cd ~/slam_ws
-git clone https://github.com/BrutusTT/vision_opencv.git src/vision_opencv
+git clone https://github.com/ros-perception/vision_opencv.git
 git clone https://github.com/ros-perception/image_transport_plugins.git src/image_transport_plugins
 git clone https://github.com/introlab/rtabmap_ros.git src/rtabmap_ros
 catkin_make -j6 -DRTABMAP_SYNC_MULTI_RGBD=ON -DRTABMAP_SYNC_USER_DATA=ON
