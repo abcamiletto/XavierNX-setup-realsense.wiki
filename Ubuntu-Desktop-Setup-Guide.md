@@ -276,8 +276,7 @@ sudo apt remove ros-melodic-rtabmap ros-melodic-rtabmap-ros
 Install non-opencv dependent ros packages:
 
 ```
-`sudo apt-get install ros-melodic-ros-base ros-melodic-image-transport ros-melodic-tf ros-melodic-tf-conversions ros-melodic-eigen-conversions ros-melodic-laser-geometry ros-melodic-pcl-conversions ros-melodic-pcl-ros ros-melodic-move-base-msgs ros-melodic-rviz ros-melodic-octomap-ros ros-melodic-move-base libhdf5-openmpi-dev libsuitesparse-dev`
-
+sudo apt-get install ros-melodic-ros-base ros-melodic-image-transport ros-melodic-tf ros-melodic-tf-conversions ros-melodic-eigen-conversions ros-melodic-laser-geometry ros-melodic-pcl-conversions ros-melodic-pcl-ros ros-melodic-move-base-msgs ros-melodic-rviz ros-melodic-octomap-ros ros-melodic-move-base libhdf5-openmpi-dev libsuitesparse-dev ros-melodic-imu-filter-madgwick ros-melodic-octomap-rviz-plugins
 ```
 
 Install RTAB-Map standalone libraries. Add `-DCMAKE_INSTALL_PREFIX=~/catkin_ws/devel` to `cmake` command below if you want to install in your Catkin's devel folder without `sudo`. **Do not clone in your Catkin workspace**.
@@ -296,11 +295,12 @@ sudo make install
 
 Install [vision_opencv](https://github.com/ros-perception/vision_opencv), [image_transport_plugins](https://github.com/ros-perception/image_transport_plugins) and clone`rtabmap_ros` package in your catkin_ws:
 ```
- cd ~/slam_ws
-sudo apt-get install ros-melodic-image-transport-plugins
-sudo apt-get install ros-melodic-vision-opencv
- git clone https://github.com/introlab/rtabmap_ros.git src/rtabmap_ros
- catkin_make -j6 -DRTABMAP_SYNC_MULTI_RGBD=ON -DRTABMAP_SYNC_USER_DATA=ON
+sudo apt remove ros-melodic-cv-bridge
+cd ~/slam_ws
+git clone https://github.com/BrutusTT/vision_opencv.git src/vision_opencv
+git clone https://github.com/ros-perception/image_transport_plugins.git src/image_transport_plugins
+git clone https://github.com/introlab/rtabmap_ros.git src/rtabmap_ros
+catkin_make -j6 -DRTABMAP_SYNC_MULTI_RGBD=ON -DRTABMAP_SYNC_USER_DATA=ON
  ```
 ## Install the Realsense-Ros Wrapper
 
