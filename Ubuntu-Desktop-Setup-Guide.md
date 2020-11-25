@@ -267,8 +267,7 @@ Install non-opencv dependent ros packages:
 sudo apt-get install ros-melodic-ros-base ros-melodic-image-transport ros-melodic-tf ros-melodic-tf-conversions ros-melodic-eigen-conversions ros-melodic-laser-geometry ros-melodic-pcl-conversions ros-melodic-pcl-ros ros-melodic-move-base-msgs ros-melodic-rviz ros-melodic-octomap-ros ros-melodic-move-base libhdf5-openmpi-dev libsuitesparse-dev
 ```
 
-Install RTAB-Map standalone libraries. Add `-DCMAKE_INSTALL_PREFIX=~/catkin_ws/devel` to `cmake` command below if you want to install in your Catkin's devel folder without `sudo`. **Do not clone in your Catkin workspace**.
-
+Install RTAB-Map standalone libraries.
 
 ```bash
 cd ~
@@ -295,7 +294,7 @@ Couldn't we just sudo apt install them?
 No.
 
 If we install the packages using the binaries we would end up using the ROS version of python, in which we don't have OpenCV with CUDA enabled. Instead, we wanna use a Python version we already installed where we compiled OpenCV with CUDA (we did it both for 2.7 and 3.6).
-To do that, we need to build it from source and let him pick the default Python version linked in the environment variable
+To do that, we need to build it from source and let it pick the default Python version linked in the environment variable
 ## Install the Realsense-Ros Wrapper
 
 These are packages for using Intel RealSense cameras (D400 series SR300 camera and T265 Tracking Module) with ROS. We are going to install the realsense2_camera package
