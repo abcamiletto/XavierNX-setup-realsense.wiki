@@ -218,17 +218,6 @@ This will install both realsense2_camera and its dependents, including librealse
 
 Depending on what camera you are using you can find the instructions here http://wiki.ros.org/rtabmap_ros/Tutorials/HandHeldMapping
 
-If you'd like to try the usual setup with two different D435i, we'll clone this repo that contains what you'll need:
-
-`
-cd ~/slam_ws/src
-mkdir mastermind
-git clone https://github.com/abcamiletto/XavierNX-setup-realsense.git .
-cd ..
-catkin_make
-`
-
-So you'll have all the main launch file needed!
 
 ## Useful links to check
 
