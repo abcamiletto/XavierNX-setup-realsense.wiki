@@ -1,5 +1,4 @@
 
-# How to save a complete ROSbag file
 Move the robot in position, over the white line it has to follow.
 Open a Terminator Terminal and do the following:
 
@@ -23,6 +22,8 @@ Look at the following topics:
  - /rtabmap/odom
 
 If everything seems ok, kill ROS and redo steps 1 and 2
+
+## Recording
 
 4. **Actually record the topics**
 
