@@ -30,3 +30,4 @@ If everything seems ok, kill ROS and redo steps 1 and 2
 > rosbag record -tcpnodelay /camera1/imu /camera2/imu /robot_odom_wheels /rtabmap/odom
 
 5. **Make the robot follow the trajectory**
+At least 5-6 times
