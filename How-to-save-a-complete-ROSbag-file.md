@@ -27,7 +27,8 @@ If everything seems ok, kill ROS and redo steps 1 and 2
 
 4. **Actually record the topics**
 
-> rosbag record -tcpnodelay /camera1/imu /camera2/imu /robot_odom_wheels /rtabmap/odom
+> rosbag record -O inputs.bag -tcpnodelay /camera1/imu /camera2/imu /robot_odom_wheels /rtabmap/odom
 
+If i'm not mistaking it will save the file wherever you run this command
 5. **Make the robot follow the trajectory**
 At least 5-6 times
