@@ -12,6 +12,7 @@ Open a Terminator Terminal and do the following:
 
 >     roslaunch mastermind 5_only_VO.launch
 
+This launch file only inits the Visual Odometry part of the fourth launch file (not the SLAM algorithm)
 3. **Check if everything it's working**
 
 Look at the following topics:
