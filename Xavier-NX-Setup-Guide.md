@@ -218,6 +218,11 @@ This will install both realsense2_camera and its dependents, including librealse
 
 Depending on what camera you are using you can find the instructions here http://wiki.ros.org/rtabmap_ros/Tutorials/HandHeldMapping
 
+## Install other dependencies used in this repo
+
+```
+sudo apt-get install ros-melodic-imu-filter-madgwick ros-melodic-octomap-rviz-plugins ros-melodic-pointcloud-to-laserscan ros-melodic-joy ros-melodic-dwa-local-plannerros-melodic-web-video-server
+```
 
 ## Useful links to check
 
@@ -234,3 +239,4 @@ Navigation related:
 * [Navigation and obstacle detection with navigation stack](http://official-rtab-map-forum.67519.x6.nabble.com/Autonomous-Navigation-td801.html)
 
 In order to do the navigation/exploration we're gonna use frontier_exploration to explore and move_base to create/follow a path a meanwhile do obstacle detection.
+
