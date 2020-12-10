@@ -1,1 +1,121 @@
 # K
+
+## Install ROS
+Just follow [this guide](http://wiki.ros.org/melodic/Installation/Ubuntu)
+
+### Create a Workspace
+To start running your own ROS packages or install other packages from source you must **create and configure a workspace**. Install the following dependencies:
+
+```
+sudo apt-get install cmake python-catkin-pkg python-empy python-nose python-setuptools libgtest-dev python-rosinstall python-rosinstall-generator python-wstool build-essential git
+```
+
+Create the root and source folders:
+
+```
+mkdir -p ~/slam_ws/src 
+cd ~/slam_ws/
+```
+
+Configure the slam workspace by issuing a first “empty” build command:
+
+```
+catkin_make
+```
+
+Finally, update your `.bashrc` script with the information about the new workspace:
+
+```
+echo "source ~/slam_ws/devel/setup.bash" >> ~/.bashrc 
+source ~/.bashrc
+```
+
+Your workspace is now ready to compile your ROS packages.
+
+## Create a ROS Package
+We'll now create a ROS package in order to publish the webcam in two different topics.
+
+```
+cd ~/slam_ws/src
+catkin_create_pkg webcam_publ rospy
+cd webcam_publ
+touch web_pub.py
+chmod +x web_pub.py
+```
+Now open the Python file and paste the code below in it.
+
+```
+#!/usr/bin/env python
+
+
+import rospy
+import cv2
+import sys
+import numpy as np
+from sensor_msgs.msg import Image
+from cv_bridge import CvBridge, CvBridgeError
+import time
+
+
+
+def image_publisher():
+
+    pub = rospy.Publisher('camera_image', Image, queue_size=100)
+    pub2 = rospy.Publisher('camera_image2', Image, queue_size=100)
+    rospy.init_node('image_publisher', anonymous=True)
+    rate = rospy.Rate(10)
+    bridge = CvBridge()
+
+
+    if len(sys.argv) < 2:
+        print "You must give an argument to open a video stream."
+        print "  It can be a number as video device, e.g.: 0 would be /dev/video0"
+        print "  It can be a url of a stream,        e.g.: rtsp://wowzaec2demo.streamlock.net/vod/mp4:BigBuckBunny_115k.mov"
+        print "  It can be a video file,             e.g.: robotvideo.mkv"
+        exit(0)
+
+    resource = sys.argv[1]
+    # If we are given just a number, interpret it as a video device
+    if len(resource) < 3:
+        resource_name = "/dev/video" + resource
+        resource = int(resource)
+        vidfile = False
+    else:
+        resource_name = resource
+        vidfile = True
+    print "Trying to open resource: " + resource_name
+    cap = cv2.VideoCapture(resource)
+    if not cap.isOpened():
+        print "Error opening resource: " + str(resource)
+        print "Maybe opencv VideoCapture can't open it"
+        exit(0)
+
+
+    print "Correctly opened resource, starting to show feed."
+    rval, frame = cap.read()
+    while rval:
+        rval, frame = cap.read()
+
+        # ROS image stuff
+        if vidfile and frame is not None:
+            frame = np.uint8(frame)
+        image_message = bridge.cv2_to_imgmsg(frame, encoding="bgr8")
+
+        pub.publish(image_message)
+        pub2.publish(image_message)
+
+
+
+        key = cv2.waitKey(20)   # was 20 but playing video fiels too fast
+        if key == 27 or key == 1048603:
+            break
+
+
+
+
+if __name__ == '__main__':
+    try:
+        image_publisher()
+    except rospy.ROSInterruptException:
+        pass
+```
