@@ -39,6 +39,7 @@ We'll now create a ROS package in order to publish the webcam in two different t
 cd ~/slam_ws/src
 catkin_create_pkg webcam_publ rospy
 cd webcam_publ
+cd src
 touch web_pub.py
 chmod +x web_pub.py
 ```
@@ -119,3 +120,19 @@ if __name__ == '__main__':
     except rospy.ROSInterruptException:
         pass
 ```
+
+## Install web_video_server
+
+```
+sudo apt-get install ros-melodic-web-video-server
+```
+
+## Run it all
+In one terminal just launch ros
+```
+roscore
+```
+
+In a new one:
+```
+
