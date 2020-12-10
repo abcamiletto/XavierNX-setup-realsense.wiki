@@ -135,4 +135,12 @@ roscore
 
 In a new one:
 ```
+rosrun webcam_publ web_pub.py
+```
 
+And in a third one:
+```
+rosrun web_video_server web_video_server
+```
+
+And simply follow the instruction that show up on this terminal
