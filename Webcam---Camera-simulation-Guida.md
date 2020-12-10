@@ -1,4 +1,4 @@
-# K
+# Should be easy
 
 ## Install ROS
 Just follow [this guide](http://wiki.ros.org/melodic/Installation/Ubuntu)
