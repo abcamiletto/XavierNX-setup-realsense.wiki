@@ -308,5 +308,5 @@ This will install both realsense2_camera and its dependents, including librealse
 ## Install other dependencies used in this repo
 
 ```
-sudo apt-get install ros-melodic-imu-filter-madgwick ros-melodic-octomap-rviz-plugins ros-melodic-pointcloud-to-laserscan ros-melodic-joy ros-melodic-dwa-local-plannerros-melodic-web-video-server
+sudo apt-get install ros-melodic-imu-filter-madgwick ros-melodic-octomap-rviz-plugins ros-melodic-pointcloud-to-laserscan ros-melodic-joy ros-melodic-dwa-local-plannerros-melodic-web-video-server ros-melodic-rviz-imu-plugin ros-melodic-robot-localization
 ```
